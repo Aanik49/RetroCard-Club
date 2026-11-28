@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bungee", cursive, sans-serif;
+  --font-script: "Lobster", cursive, serif;
+  --font-vintage: "Fraunces", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-lounge-teal: #144B4F;
+  --color-lounge-teal-dark: #0E3538;
+  --color-lounge-cream: #F6EFE2;
+  --color-lounge-cream-deep: #E9DEC9;
+  --color-lounge-ink: #1E1B18;
+  --color-lounge-orange: #D95D39;
+  --color-lounge-orange-dark: #B54424;
+  --color-lounge-mustard: #E5A93B;
+  --color-lounge-brick: #B9382C;
+  --color-lounge-green: #3E8A63;
+  --color-lounge-walnut: #4D2E1E;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    color: #1E1B18;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Subtle 1970s halftone dot texture for felt & lounge backdrops */
+.retro-halftone {
+  background-image: radial-gradient(rgba(30, 27, 24, 0.22) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.retro-halftone-light {
+  background-image: radial-gradient(rgba(246, 239, 226, 0.12) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+/* Tactile retro border + hard offset shadow (no blur) */
+.retro-panel {
+  border: 3px solid #1E1B18;
+  box-shadow: 5px 5px 0 #1E1B18;
+}
+
+.retro-panel-sm {
+  border: 2.5px solid #1E1B18;
+  box-shadow: 3px 3px 0 #1E1B18;
+}
+
+/* Rich 1970s Retro Card Club dark-teal & gold-rimmed lounge surfaces */
+.retro-lounge-panel {
+  background-color: #0E3B3F;
+  background-image:
+    radial-gradient(rgba(234, 182, 77, 0.13) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, #144D52 0%, #0D383C 56%, #082629 100%);
+  background-size: 14px 14px, 100% 100%;
+  border: 3px solid #EAB64D;
+  box-shadow: 0 5px 0 #11191A, inset 0 1px 0 rgba(252, 224, 139, 0.28);
+  color: #F6EFE2;
+}
+
+.retro-lounge-panel-sm {
+  background-color: #0D383C;
+  background-image:
+    radial-gradient(rgba(234, 182, 77, 0.11) 1.15px, transparent 1.15px),
+    linear-gradient(180deg, #13484D 0%, #0A2F33 100%);
+  background-size: 13px 13px, 100% 100%;
+  border: 2.5px solid #EAB64D;
+  box-shadow: 0 3.5px 0 #11191A, inset 0 1px 0 rgba(252, 224, 139, 0.22);
+  color: #F6EFE2;
+}
+
+.retro-lounge-subcard {
+  background: linear-gradient(180deg, #0A2E31 0%, #062124 100%);
+  border: 2px solid rgba(234, 182, 77, 0.55);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.28);
+  color: #F6EFE2;
+}
+
+.retro-lounge-close {
+  background: linear-gradient(180deg, #154C52 0%, #0A2C2F 100%);
+  border: 2px solid #EAB64D;
+  color: #FCE08B;
+  box-shadow: 0 2px 0 #11191A;
+  transition: transform 90ms ease, filter 120ms ease;
+  cursor: pointer;
+}
+
+.retro-lounge-close:hover {
+  filter: brightness(1.12);
+}
+
+.retro-lounge-close:active {
+  transform: translateY(1.5px);
+}
+
+/* Unified Smoked-Emerald & Antique-Brass Lobby Surfaces (blends with warm lounge lighting) */
+.lounge-hud-bar {
+  background: linear-gradient(180deg, rgba(16, 56, 54, 0.84) 0%, rgba(8, 33, 34, 0.9) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(235, 192, 98, 0.72);
+  box-shadow:
+    0 6px 18px rgba(4, 14, 13, 0.5),
+    inset 0 1px 0 rgba(253, 232, 168, 0.32),
+    inset 0 -1px 0 rgba(4, 16, 16, 0.55);
+}
+
+.lounge-mock-game-btn {
+  background: linear-gradient(180deg, #FDE8B0 0%, #F4C466 52%, #D4882A 100%);
+  border: 2px solid #1B120B;
+  box-shadow:
+    0 6px 14px rgba(3, 14, 12, 0.52),
+    0 3px 0 #1B120B,
+    inset 0 1.5px 0 rgba(255, 249, 226, 0.78);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.lounge-mock-game-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 9px 18px rgba(3, 14, 12, 0.58),
+    0 4px 0 #1B120B,
+    0 0 14px rgba(248, 202, 102, 0.24),
+    inset 0 1.5px 0 rgba(255, 251, 236, 0.85);
+}
+
+.lounge-mock-game-btn:active {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow:
+    0 3px 8px rgba(3, 14, 12, 0.45),
+    0 1px 0 #1B120B,
+    inset 0 1px 0 rgba(255, 249, 226, 0.65);
+}
+
+.lounge-mock-game-inner {
+  background: linear-gradient(180deg, #FFF3D4 0%, #FBE2B0 58%, #F2CA83 100%);
+  border: 1.5px solid #B96820;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 242, 0.85);
+}
+
+.lounge-daily-card {
+  background:
+    radial-gradient(ellipse 90% 60% at 15% 0%, rgba(246, 189, 86, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(13, 52, 49, 0.82) 0%, rgba(6, 29, 31, 0.91) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(235, 192, 98, 0.62);
+  box-shadow:
+    0 6px 16px rgba(3, 13, 12, 0.46),
+    inset 0 1px 0 rgba(253, 232, 168, 0.24);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.lounge-daily-card:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(253, 224, 139, 0.95);
+  box-shadow:
+    0 8px 20px rgba(3, 13, 12, 0.54),
+    0 0 14px rgba(242, 182, 72, 0.18),
+    inset 0 1px 0 rgba(253, 232, 168, 0.36);
+}
+
+.lounge-daily-card:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.lounge-play-cta {
+  background: linear-gradient(180deg, #F36F3A 0%, #DF4C22 54%, #B53013 100%);
+  border: 2px solid #FBE094;
+  box-shadow:
+    0 8px 22px rgba(218, 75, 30, 0.42),
+    0 4px 0 #4B1307,
+    inset 0 2px 0 rgba(255, 228, 178, 0.48),
+    inset 0 -2px 0 rgba(112, 24, 8, 0.45);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.lounge-play-cta:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 10px 26px rgba(228, 86, 36, 0.52),
+    0 5px 0 #4B1307,
+    inset 0 2px 0 rgba(255, 234, 192, 0.56);
+}
+
+.lounge-play-cta:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    0 4px 12px rgba(218, 75, 30, 0.35),
+    0 1.5px 0 #4B1307,
+    inset 0 1px 0 rgba(255, 228, 178, 0.38);
+}
+
+/* Pressable chunky button: shadow shrinks & shifts on tap */
+.retro-btn {
+  border: 3px solid #1E1B18;
+  box-shadow: 4px 4px 0 #1E1B18;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.retro-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #1E1B18;
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #1E1B18;
+}
+
+.retro-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.retro-btn-sm {
+  border: 2.5px solid #1E1B18;
+  box-shadow: 3px 3px 0 #1E1B18;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.retro-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1E1B18;
+}
+
+.retro-btn-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1E1B18;
+}
+
+.retro-btn-sm:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Card crisp shadow */
+.retro-card-shadow {
+  border: 2.5px solid #1E1B18;
+  box-shadow: 4px 4px 0 rgba(30, 27, 24, 0.85);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for horizontal mobile strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes chipFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+}
+
+.animate-chip-float {
+  animation: chipFloat 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-pop {
+  animation: cardPop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes highscorePop {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.86) rotate(-2deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04) rotate(0.6deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+.animate-highscore-pop {
+  animation: highscorePop 2.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-btn,
+  .retro-btn-sm,
+  .lounge-mock-game-btn,
+  .lounge-daily-card,
+  .lounge-play-cta,
+  .animate-chip-float,
+  .animate-card-pop,
+  .animate-highscore-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
